@@ -107,24 +107,6 @@ Ainsi, deux personnes ayant répondu exactement de la même manière peuvent obt
 
 Les images possèdent les mêmes dimensions de toile et sont positionnées à partir d'un gabarit commun, ce qui permet de former une seule image.
 
-### Schéma de fonctionnement
-
-```mermaid
-flowchart TD
-    A["Menu principal"] --> B["Questionnaire"]
-    B --> C["Prise en compte des réponses"]
-    C --> D["Sélection aléatoire des assets"]
-    D --> E["Superposition des images"]
-    E --> F["Créature finale"]
-    F --> G["Adopter"]
-    F --> H["Abandonner"]
-    F --> I["Télécharger"]
-
-    classDef dark fill:#171717,color:#ffffff,stroke:#555555
-    classDef horror fill:#750000,color:#ffffff,stroke:#aa0000
-
-    class A,B,C,D,E,G,H,I dark
-    class F horror
 ```
 
 ### La génération de la créature
