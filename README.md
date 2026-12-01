@@ -24,6 +24,10 @@ UFR Arts, Lettres, Communication
 
 ## 01 — Présentation du projet
 
+Le but de ce workshop était de concevoir une intelligence artificielle locale par nos propres moyens, en nous aidant de nos connaissances, de tutoriels ou encore de l'intelligence artificielle.
+
+L'idée était de comprendre le fonctionnement de notre propre programme, contrairement aux grandes IA dont il est difficile de comprendre tous les mécanismes.
+
 Notre groupe a choisi de travailler sur un générateur d'images. Le principe est de créer une image à partir de plusieurs éléments graphiques, appelés « assets », et non de modifier une image déjà existante.
 
 Nous avons décidé de partir sur un questionnaire de personnalité dont les réponses influencent l'apparence d'une créature.
@@ -44,7 +48,77 @@ Nous voulions créer une expérience assez simple à utiliser, mais avec une amb
 
 ### La programmation
 
-Pour commencer la programmation, nous avons utilisé ChatGPT afin d'obtenir une première base de code en Python.
+Pour commencer la programmation, nous avons utilisé ChatGPT Plus afin d'obtenir une première base de code en Python.
+
+Les prompts ci-dessous sont une reconstitution des principales demandes, et non une transcription exacte des échanges.
+
+<details>
+<summary><b>Prompt 01 — Création de la base</b></summary>
+
+> Dans le cadre d'un workshop IA, je voudrais créer un générateur de créatures en Python qui fonctionne localement. Les réponses à un questionnaire doivent influencer le choix des dessins. Peux-tu me faire une base simple à comprendre ?
+
+</details>
+
+<details>
+<summary><b>Prompt 02 — Interface</b></summary>
+
+> Je veux une interface Streamlit minimaliste, noire avec une écriture rouge, inspirée de Silent Hill et Outlast, avec un menu pour commencer ou quitter.
+
+</details>
+
+<details>
+<summary><b>Prompt 03 — Questionnaire</b></summary>
+
+> Je voudrais dix questions avec trois réponses possibles, affichées une par une. Comment enregistrer les réponses ?
+
+</details>
+
+<details>
+<summary><b>Prompt 04 — Références vidéoludiques</b></summary>
+
+> Je veux afficher les images de référence à droite et les questions à gauche. Les images doivent changer aléatoirement sans répétition avant la fin du cycle et être légèrement floues.
+
+</details>
+
+<details>
+<summary><b>Prompt 05 — Son</b></summary>
+
+> Comment ajouter une ambiance sonore et un cri avec mes fichiers MP3, sans afficher les lecteurs audio ?
+
+</details>
+
+<details>
+<summary><b>Prompt 06 — Assemblage</b></summary>
+
+> Comment sélectionner des PNG transparents selon les réponses et les superposer pour former une créature à partir d'un gabarit commun ?
+
+</details>
+
+<details>
+<summary><b>Prompt 07 — Gestion des assets</b></summary>
+
+> Les bras et les jambes sont dans brasjambes. Je veux que le programme détecte les PNG disponibles et ignore les dossiers vides.
+
+</details>
+
+<details>
+<summary><b>Prompt 08 — Résultat</b></summary>
+
+> Je veux afficher la créature, son dossier anatomique et proposer de l'adopter ou de l'abandonner.
+
+</details>
+
+<details>
+<summary><b>Prompt 09 — Téléchargement</b></summary>
+
+> Comment télécharger uniquement la créature en PNG transparent avec un bouton noir et rouge ?
+
+</details>
+
+<details>
+<summary><b>Prompt 10 — Corrections</b></summary>
+
+> Peux-tu corriger les erreurs en gardant mon style de code et m'expliquer précisément où faire les modifications ?
 
 </details>
 
@@ -58,10 +132,10 @@ Une fois la base du programme fonctionnelle, nous avons commencé à travailler 
 
 Nous avons choisi une interface assez minimaliste pour ne pas détourner l'attention de l'utilisateur.
 
-Pour renforcer l'ambiance "horrifique", nous avons ajouté :
+Pour renforcer l'ambiance horrifique, nous avons ajouté :
 
 - Un fond sombre et une typographie adaptée à l'univers du projet.
-- Des images provenant des références de jeux vidéos qui nous ont inspirés.
+- Des images provenant de nos références vidéoludiques.
 - Une musique d'ambiance.
 - Des effets sonores.
 - Différentes interactions avec l'utilisateur.
@@ -71,13 +145,14 @@ Pour renforcer l'ambiance "horrifique", nous avons ajouté :
 En parallèle de la programmation, nous nous sommes réparti la création des différentes parties du corps de la créature.
 
 | Catégorie | Élément graphique |
-| :--- | :--- |
+| :---: | :--- |
 | 01 | Silhouettes |
-| 02 | Yeux |
-| 03 | Bouches |
-| 04 | Bras et jambes |
-| 05 | Cheveux |
-| 06 | Excroissances |
+| 02 | Visages |
+| 03 | Yeux |
+| 04 | Bouches |
+| 05 | Bras et jambes |
+| 06 | Cheveux |
+| 07 | Excroissances |
 
 Les différents dessins ont été réalisés et ajustés sur Krita à partir d'une silhouette de référence commune.
 
@@ -107,6 +182,25 @@ Ainsi, deux personnes ayant répondu exactement de la même manière peuvent obt
 
 Les images possèdent les mêmes dimensions de toile et sont positionnées à partir d'un gabarit commun, ce qui permet de former une seule image.
 
+### Schéma de fonctionnement
+
+```mermaid
+flowchart TD
+    A["Menu principal"] --> B["Questionnaire"]
+    B --> C["Prise en compte des réponses"]
+    C --> D["Sélection aléatoire pondérée des assets"]
+    D --> E["Superposition des images"]
+    E --> F["Créature finale"]
+    F --> J["Dossier anatomique"]
+    F --> G["Adopter"]
+    F --> H["Abandonner"]
+    F --> I["Télécharger"]
+
+    classDef dark fill:#171717,color:#ffffff,stroke:#555555
+    classDef horror fill:#750000,color:#ffffff,stroke:#aa0000
+
+    class A,B,C,D,E,G,H,I,J dark
+    class F horror
 ```
 
 ### La génération de la créature
@@ -161,7 +255,7 @@ Il est nécessaire d'avoir installé les logiciels suivants :
 - Ouvrir le dossier `ame_des_creatures`.
 - Cliquer sur le fichier `app.py`.
 
-### Étape 2 — Installer les bibliothèques
+### Étape 2 — Installer les bibliothèques (Windows)
 
 Ouvrir le terminal dans Visual Studio Code et écrire la commande suivante :
 
@@ -169,13 +263,15 @@ Ouvrir le terminal dans Visual Studio Code et écrire la commande suivante :
 py -m pip install streamlit Pillow
 ```
 
-### Étape 3 — Lancer le programme
+### Étape 3 — Lancer le programme (Windows)
 
 Dans le terminal, écrire :
 
 ```bash
 py -m streamlit run app.py
 ```
+
+Sur macOS ou Linux, remplacer `py` par `python3` dans les deux commandes.
 
 Une URL locale va alors se générer.
 
@@ -187,7 +283,8 @@ Cliquer sur celle-ci pour accéder au programme depuis son navigateur :
 
 Il suffit ensuite de lancer l'expérience depuis le menu principal, de répondre aux différentes questions et d'attendre la génération de sa créature.
 
-Pour profiter pleinement de l'expérience, il est conseillé d'activer le son.
+> [!TIP]
+> Pour profiter pleinement de l'expérience, il est conseillé d'activer le son.
 
 ---
 
@@ -195,8 +292,6 @@ Pour profiter pleinement de l'expérience, il est conseillé d'activer le son.
 
 <details>
 <summary><b>Voir l'organisation du projet</b></summary>
-
-<br>
 
 ```text
 ame_des_creatures/
@@ -211,6 +306,7 @@ ame_des_creatures/
     │
     └── creatures/
         ├── silhouette/
+        ├── visage/
         ├── yeux/
         ├── bouche/
         ├── brasjambes/
@@ -231,9 +327,12 @@ Pour que les images puissent correctement s'assembler, il faut respecter quelque
 - Respecter les mêmes dimensions de toile.
 - Utiliser la silhouette de référence pour positionner les éléments.
 
-Les nouveaux dessins ajoutés dans les catégories existantes sont automatiquement pris en compte par le programme.
+Les nouveaux dessins ajoutés dans les catégories existantes sont automatiquement pris en compte par le programme. Les dossiers vides sont ignorés.
 
 Il est également possible de modifier le fichier `app.py` pour ajouter de nouvelles catégories, changer les questions ou personnaliser l'interface.
+
+> [!IMPORTANT]
+> Les images ne doivent pas être recadrées autour des dessins. Il est nécessaire de conserver les espaces transparents pour que les différents éléments puissent correctement se superposer.
 
 ---
 
@@ -286,6 +385,8 @@ Notre projet reste perfectible, mais il nous a permis de créer un générateur 
 <div align="center">
 
 ### L'ÂME DES CRÉATURES
+
+*Une créature, des choix, une part de hasard.*
 
 Workshop IA — Master Création Numérique  
 Université Rennes 2 — 2026-2027
