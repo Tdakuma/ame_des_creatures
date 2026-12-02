@@ -182,8 +182,6 @@ Ainsi, deux personnes ayant répondu exactement de la même manière peuvent obt
 
 Les images possèdent les mêmes dimensions de toile et sont positionnées à partir d'un gabarit commun, ce qui permet de former une seule image.
 
-```
-
 ### La génération de la créature
 
 Notre programme ne fonctionne pas exactement comme les grandes intelligences artificielles génératives.
@@ -264,7 +262,7 @@ Cliquer sur celle-ci pour accéder au programme depuis son navigateur :
 
 Il suffit ensuite de lancer l'expérience depuis le menu principal, de répondre aux différentes questions et d'attendre la génération de sa créature.
 
-> [!]
+> [!TIP]
 > Pour profiter pleinement de l'expérience, il est conseillé d'activer le son.
 
 ---
@@ -312,7 +310,7 @@ Les nouveaux dessins ajoutés dans les catégories existantes sont automatiqueme
 
 Il est également possible de modifier le fichier `app.py` pour ajouter de nouvelles catégories, changer les questions ou personnaliser l'interface.
 
-> [!!!]
+> [!WARNING]
 > Les images ne doivent pas être recadrées autour des dessins. Il est nécessaire de conserver les espaces transparents pour que les différents éléments puissent correctement se superposer.
 
 ---
